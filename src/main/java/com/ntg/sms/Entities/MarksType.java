@@ -1,0 +1,29 @@
+package com.ntg.sms.Entities;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.*;
+
+@Getter
+@Setter
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "MARKS_TYPE")
+public class MarksType {
+    @Id
+    @Column(name = "TYPE_ID", nullable = false)
+    private Long id;
+
+    @Size(max = 50)
+    @NotNull
+    @Column(name = "\"TYPE\"", nullable = false, length = 50)
+    private String type;
+
+
+}
